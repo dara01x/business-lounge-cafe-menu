@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // Initialize dynamic menu loading
+    initializeDynamicMenu();
+
     const categories = document.querySelectorAll('.category');
     const menuSections = document.querySelectorAll('.menu-section');
     const menuHeaders = document.querySelectorAll('.menu-header');
@@ -773,4 +776,158 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         </style>
     `);
+
+    // Dynamic Menu Loading Functions
+    function initializeDynamicMenu() {
+        if (typeof window.menuDataManager !== 'undefined') {
+            loadDynamicMenuItems();
+            setupMenuUpdateListeners();
+        } else {
+            // Wait for menuDataManager to load
+            setTimeout(initializeDynamicMenu, 100);
+        }
+    }
+
+    function setupMenuUpdateListeners() {
+        // Listen for localStorage changes (for cross-tab communication)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'menu_data_updated') {
+                console.log('Menu data updated, refreshing...');
+                setTimeout(refreshMenuData, 100);
+            }
+        });
+
+        // Listen for BroadcastChannel messages (modern browsers)
+        if (typeof BroadcastChannel !== 'undefined') {
+            const channel = new BroadcastChannel('menu_updates');
+            channel.addEventListener('message', function(event) {
+                if (event.data.type === 'menu_updated') {
+                    console.log('Menu data updated via broadcast, refreshing...');
+                    setTimeout(refreshMenuData, 100);
+                }
+            });
+        }
+
+        // Periodically check for updates (fallback)
+        let lastUpdateCheck = localStorage.getItem('menu_data_updated') || '0';
+        setInterval(function() {
+            const currentUpdate = localStorage.getItem('menu_data_updated') || '0';
+            if (currentUpdate !== lastUpdateCheck) {
+                console.log('Menu data updated, refreshing...');
+                lastUpdateCheck = currentUpdate;
+                refreshMenuData();
+            }
+        }, 2000); // Check every 2 seconds
+    }
+
+    function loadDynamicMenuItems() {
+        console.log('Loading dynamic menu items...');
+        loadDrinksMenu();
+        loadDessertsMenu();
+        loadHookahMenu();
+        console.log('Dynamic menu items loaded');
+    }
+
+    function loadDrinksMenu() {
+        const drinksItems = window.menuDataManager.getItemsByCategory('drinks');
+        console.log('Loading drinks menu, found', drinksItems.length, 'items');
+        
+        // Group by subcategory
+        const subcategories = {
+            'ice-coffee': [],
+            'hot-coffee': [],
+            'espresso': [],
+            'diet-coffee': [],
+            'diet-ice': [],
+            'matcha': [],
+            'mojito': [],
+            'mocktails': [],
+            'redbull': [],
+            'milkshake': [],
+            'frappe': [],
+            'ice-tea': [],
+            'hot-tea': [],
+            'smoothie': []
+        };
+
+        drinksItems.forEach(item => {
+            if (item.subcategory && subcategories[item.subcategory]) {
+                subcategories[item.subcategory].push(item);
+            }
+        });
+
+        // Update each subcategory content
+        Object.keys(subcategories).forEach(subcategory => {
+            const container = document.getElementById(subcategory);
+            if (container) {
+                const menuItemsContainer = container.querySelector('.menu-items');
+                if (menuItemsContainer && subcategories[subcategory].length > 0) {
+                    console.log(`Loading ${subcategories[subcategory].length} items for ${subcategory}`);
+                    menuItemsContainer.innerHTML = subcategories[subcategory].map(item => createMenuItemHTML(item)).join('');
+                }
+            }
+        });
+    }
+
+    function loadDessertsMenu() {
+        const dessertsItems = window.menuDataManager.getItemsByCategory('desserts');
+        console.log('Loading desserts menu, found', dessertsItems.length, 'items');
+        const dessertsContainer = document.querySelector('#desserts .menu-items');
+        
+        if (dessertsContainer && dessertsItems.length > 0) {
+            dessertsContainer.innerHTML = dessertsItems.map(item => createMenuItemHTML(item)).join('');
+        }
+    }
+
+    function loadHookahMenu() {
+        const hookahItems = window.menuDataManager.getItemsByCategory('hookah');
+        console.log('Loading hookah menu, found', hookahItems.length, 'items');
+        const hookahContainer = document.querySelector('#hookah .menu-items');
+        
+        if (hookahContainer && hookahItems.length > 0) {
+            hookahContainer.innerHTML = hookahItems.map(item => createMenuItemHTML(item)).join('');
+        }
+    }
+
+    function createMenuItemHTML(item) {
+        const imageUrl = item.image || 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+        
+        return `
+            <div class="menu-item">
+                <img src="${imageUrl}" alt="${item.name}" class="menu-item-image" loading="lazy" 
+                     onerror="this.src='data:image/svg+xml,<svg xmlns=\\"http://www.w3.org/2000/svg\\" width=\\"300\\" height=\\"200\\" viewBox=\\"0 0 24 24\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2\\"><rect x=\\"3\\" y=\\"3\\" width=\\"18\\" height=\\"18\\" rx=\\"2\\" ry=\\"2\\"/><circle cx=\\"9\\" cy=\\"9\\" r=\\"2\\"/><path d=\\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\\"/></svg>'">
+                <div class="menu-item-info">
+                    <h3 class="menu-item-title">${item.name}</h3>
+                    <p class="menu-item-price">${item.price} IQD</p>
+                    <p class="menu-item-description">${item.description || ''}</p>
+                </div>
+            </div>
+        `;
+    }
+
+    // Refresh menu data function (can be called from dashboard)
+    window.refreshMenuData = function() {
+        console.log('Refreshing menu data...');
+        loadDynamicMenuItems();
+        
+        // Re-setup lightbox for new images
+        setTimeout(function() {
+            setupLightbox();
+        }, 100);
+        
+        // Re-setup menu item animations
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.style.opacity = "0";
+            item.style.transform = "translateY(20px)";
+            item.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+        });
+        
+        // Check scroll and apply animations
+        setTimeout(function() {
+            checkScroll();
+        }, 200);
+        
+        console.log('Menu data refreshed successfully');
+    };
 });
