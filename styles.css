@@ -1143,6 +1143,20 @@ footer::before {
 .dev-link:hover::after {
     width: 100%;
 }
+
+.admin-link {
+    color: #555;
+    text-decoration: none;
+    margin-left: 0.5rem;
+    font-size: 0.8rem;
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.admin-link:hover {
+    color: var(--primary-color);
+    opacity: 1;
+}
 /* Add this to your existing CSS file */
 .map-link {
     color: var(--primary-color);

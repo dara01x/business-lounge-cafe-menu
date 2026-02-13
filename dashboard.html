@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Lounge Cafe - Admin Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Dashboard Styles -->
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <img src="./images/logo.png" alt="Business Lounge Logo" class="login-logo">
+                <h1>Admin Dashboard</h1>
+                <p>Business Lounge Cafe Management</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+            </form>
+            <div class="login-footer">
+                <a href="index.html" class="back-to-site">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Website
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Main Content -->
+    <div id="dashboardContent" class="dashboard-content hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="./images/logo.png" alt="Business Lounge Logo" class="sidebar-logo">
+                <h2>Admin Panel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#drinks" class="nav-link" data-section="drinks">
+                            <i class="fas fa-coffee"></i>
+                            Drinks Menu
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#desserts" class="nav-link" data-section="desserts">
+                            <i class="fas fa-birthday-cake"></i>
+                            Desserts Menu
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#hookah" class="nav-link" data-section="hookah">
+                            <i class="fas fa-smoking"></i>
+                            Hookah Menu
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings" class="nav-link" data-section="settings">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <div class="header-actions">
+                        <a href="index.html" target="_blank" class="view-site-btn">
+                            <i class="fas fa-external-link-alt"></i>
+                            View Website
+                        </a>
+                        <div class="user-info">
+                            <span id="adminName">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Overview Section -->
+            <section id="dashboardSection" class="content-section active">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="drinksCount">0</h3>
+                            <p>Drinks Items</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="dessertsCount">0</h3>
+                            <p>Desserts Items</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-smoking"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="hookahCount">0</h3>
+                            <p>Hookah Items</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalItems">0</h3>
+                            <p>Total Items</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn" data-action="add-drink">
+                            <i class="fas fa-plus"></i>
+                            Add Drink
+                        </button>
+                        <button class="action-btn" data-action="add-dessert">
+                            <i class="fas fa-plus"></i>
+                            Add Dessert
+                        </button>
+                        <button class="action-btn" data-action="add-hookah">
+                            <i class="fas fa-plus"></i>
+                            Add Hookah
+                        </button>
+                        <button class="action-btn" data-action="export-data">
+                            <i class="fas fa-download"></i>
+                            Export Data
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Drinks Management Section -->
+            <section id="drinksSection" class="content-section">
+                <div class="section-header">
+                    <h2>Drinks Menu Management</h2>
+                    <button class="add-item-btn" data-category="drinks">
+                        <i class="fas fa-plus"></i>
+                        Add New Drink
+                    </button>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-group">
+                        <label for="drinksSubcategory">Filter by Subcategory:</label>
+                        <select id="drinksSubcategory">
+                            <option value="">All Subcategories</option>
+                            <option value="ice-coffee">Ice Coffee</option>
+                            <option value="hot-coffee">Hot Coffee</option>
+                            <option value="espresso">Espresso</option>
+                            <option value="diet-coffee">Diet Coffee</option>
+                            <option value="diet-ice">Diet Ice Coffee</option>
+                            <option value="matcha">Matcha</option>
+                            <option value="mojito">Mojito</option>
+                            <option value="mocktails">Mocktails</option>
+                            <option value="redbull">Redbull</option>
+                            <option value="milkshake">Milkshake</option>
+                            <option value="frappe">Frappe</option>
+                            <option value="ice-tea">Ice Tea</option>
+                            <option value="hot-tea">Hot Tea</option>
+                            <option value="smoothie">Smoothie</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                        <input type="text" id="drinksSearch" placeholder="Search drinks...">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="items-table-container">
+                    <table class="items-table" id="drinksTable">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Subcategory</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="drinksTableBody">
+                            <!-- Dynamic content will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Desserts Management Section -->
+            <section id="dessertsSection" class="content-section">
+                <div class="section-header">
+                    <h2>Desserts Menu Management</h2>
+                    <button class="add-item-btn" data-category="desserts">
+                        <i class="fas fa-plus"></i>
+                        Add New Dessert
+                    </button>
+                </div>
+
+                <div class="filter-section">
+                    <div class="search-group">
+                        <input type="text" id="dessertsSearch" placeholder="Search desserts...">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="items-table-container">
+                    <table class="items-table" id="dessertsTable">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dessertsTableBody">
+                            <!-- Dynamic content will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Hookah Management Section -->
+            <section id="hookahSection" class="content-section">
+                <div class="section-header">
+                    <h2>Hookah Menu Management</h2>
+                    <button class="add-item-btn" data-category="hookah">
+                        <i class="fas fa-plus"></i>
+                        Add New Hookah
+                    </button>
+                </div>
+
+                <div class="filter-section">
+                    <div class="search-group">
+                        <input type="text" id="hookahSearch" placeholder="Search hookah...">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="items-table-container">
+                    <table class="items-table" id="hookahTable">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hookahTableBody">
+                            <!-- Dynamic content will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="content-section">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3>Data Management</h3>
+                        <div class="settings-actions">
+                            <button class="settings-btn" id="exportDataBtn">
+                                <i class="fas fa-download"></i>
+                                Export All Data
+                            </button>
+                            <button class="settings-btn" id="importDataBtn">
+                                <i class="fas fa-upload"></i>
+                                Import Data
+                            </button>
+                            <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Account Settings</h3>
+                        <div class="settings-actions">
+                            <button class="settings-btn" id="changePasswordBtn">
+                                <i class="fas fa-key"></i>
+                                Change Password
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Website Settings</h3>
+                        <div class="settings-actions">
+                            <button class="settings-btn" id="refreshCacheBtn">
+                                <i class="fas fa-sync"></i>
+                                Refresh Website Cache
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Item Modal -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Item</h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="itemForm" class="item-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemName">Item Name *</label>
+                        <input type="text" id="itemName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemPrice">Price (IQD) *</label>
+                        <input type="number" id="itemPrice" name="price" required min="0">
+                    </div>
+                </div>
+
+                <div class="form-row" id="subcategoryRow">
+                    <div class="form-group">
+                        <label for="itemSubcategory">Subcategory</label>
+                        <select id="itemSubcategory" name="subcategory">
+                            <option value="">Select Subcategory</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemCategory">Category</label>
+                        <input type="text" id="itemCategory" name="category" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemDescription">Description</label>
+                    <textarea id="itemDescription" name="description" rows="3" placeholder="Describe the item..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemImage">Image</label>
+                    <div class="image-upload-container">
+                        <input type="file" id="itemImage" name="image" accept="image/*">
+                        <div class="image-preview" id="imagePreview">
+                            <div class="image-placeholder">
+                                <i class="fas fa-image"></i>
+                                <p>No image selected</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">Save Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2 id="confirmTitle">Confirm Action</h2>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="confirmCancel">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="menu-data.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
